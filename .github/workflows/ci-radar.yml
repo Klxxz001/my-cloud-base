@@ -1,0 +1,19 @@
+name: 天基雷达 ShellCheck 扫描
+
+# 物理触发器：只要有人往仓库 push 代码，立刻起爆本流水线！
+on: [push]
+
+jobs:
+  scan-mission:
+    # 申请云端算力：给我拨一台最新版的纯净 Ubuntu 虚拟机！
+    runs-on: ubuntu-latest
+
+    steps:
+      # 动作1：把仓库里的代码拉取到这台云端虚拟机里
+      - name: 1. 检出星际代码
+        uses: actions/checkout@v3
+
+      # 动作2：呼叫 shellcheck 引擎，对所有 .sh 文件执行无差别轰炸！
+      - name: 2. 执行 Shell语法 X光扫描
+        # 极客组合拳：用 find 找出所有 .sh 文件，然后扔给 shellcheck 检查
+        run: find . -name "*.sh" -exec shellcheck {} +
